@@ -1,0 +1,28 @@
+title: Exfiltration via HTTP vers IP externe
+id: a1b2c3d4-1111-2222-3333-444455556666
+status: experimental
+description: Détecte tentative d'exfiltration de données via HTTP POST vers une IP externe
+author: Equipe Projet3
+date: 2026/03/30
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        EventID: 3
+        Initiated: 'true'
+        DestinationPort:
+            - 80
+            - 8080
+            - 9090
+    filter:
+        DestinationIp|startswith:
+            - '192.168.'
+            - '10.'
+    condition: selection and not filter
+level: medium
+tags:
+    - attack.exfiltration
+    - attack.t1041
+falsepositives:
+    - Mises à jour logicielles légitimes

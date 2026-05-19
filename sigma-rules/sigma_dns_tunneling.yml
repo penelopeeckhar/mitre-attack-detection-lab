@@ -1,0 +1,23 @@
+title: DNS Tunneling Detection
+id: c3d4e5f6-3333-4444-5555-666677778888
+status: experimental
+description: Détecte tentative d'exfiltration via DNS tunneling
+author: Equipe Projet3
+date: 2026/03/30
+logsource:
+    category: dns
+    product: windows
+detection:
+    selection:
+        EventID: 22
+        QueryName|contains:
+            - '.tunnel.'
+            - 'dnscat'
+            - 'iodine'
+    condition: selection
+level: high
+tags:
+    - attack.exfiltration
+    - attack.t1048.001
+falsepositives:
+    - Trafic DNS légitime

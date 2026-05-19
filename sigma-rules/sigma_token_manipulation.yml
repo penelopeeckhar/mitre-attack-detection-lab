@@ -1,0 +1,23 @@
+title: Token Manipulation via Named Pipe
+id: b2c3d4e5-2222-3333-4444-555566667777
+status: experimental
+description: Détecte tentative de manipulation de token via Named Pipe
+author: Equipe Projet3
+date: 2026/03/30
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+        TokenElevationType: '%%1937'
+    condition: selection
+level: high
+tags:
+    - attack.privilege_escalation
+    - attack.t1134.001
+falsepositives:
+    - Processus système légitimes
